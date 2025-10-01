@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Discount Table</title>
+  <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Customer Discount Entry</h2>
+
+  <form id="discountForm">
+    <label>Name:</label>
+    <input type="text" id="name" required><br><br>
+
+    <label>Contact No:</label>
+    <input type="text" id="contact" required><br><br>
+
+    <label>Company:</label>
+    <input type="text" id="company"><br><br>
+
+    <label>Email ID:</label>
+    <input type="email" id="email" required><br><br>
+
+    <label>Base Amount:</label>
+    <input type="number" id="baseAmount" required><br><br>
+
+    <label>Discount Type:</label>
+    <select id="discType">
+      <option value="positive">Positive</option>
+      <option value="negative">Negative</option>
+    </select><br><br>
+
+    <label>Discount Sub Type:</label>
+    <select id="discSubType">
+      <option value="percentage">Percentage</option>
+      <option value="flat">Flat</option>
+    </select><br><br>
+
+    <label>Input Value:</label>
+    <input type="number" id="inputValue" required><br><br>
+
+    <button type="button" onclick="addEntry()">Add Entry</button>
+  </form>
+
+  <h3>Customer Discount Table</h3>
+  <table id="discountTable">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Contact No</th>
+      <th>Company</th>
+      <th>Email ID</th>
+      <th>Base Amount</th>
+      <th>Discount Type</th>
+      <th>Discount Sub Type</th>
+      <th>Input Value</th>
+      <th>Revised Amount</th>
+    </tr>
+  </table>
+
+  <script>
+    let currentId = 1;
+
+    function addEntry() {
+      const name = document.getElementById("name").value;
+      const contact = document.getElementById("contact").value;
+      const company = document.getElementById("company").value;
+      const email = document.getElementById("email").value;
+      const baseAmount = parseFloat(document.getElementById("baseAmount").value);
+      const discType = document.getElementById("discType").value;
+      const discSubType = document.getElementById("discSubType").value;
+      const inputValue = parseFloat(document.getElementById("inputValue").value);
+
+      let revisedAmount = baseAmount;
+      if (discType === "positive") {
+        revisedAmount = discSubType === "percentage" ? baseAmount + (baseAmount * inputValue / 100) : baseAmount + inputValue;
+      } else {
+        revisedAmount = discSubType === "percentage" ? baseAmount - (baseAmount * inputValue / 100) : baseAmount - inputValue;
+      }
+
+      const table = document.getElementById("discountTable");
+      const row = table.insertRow();
+      row.insertCell(0).innerText =  currentId++;
+      row.insertCell(1).innerText = name;
+      row.insertCell(2).innerText = contact;
+      row.insertCell(3).innerText = company;
+      row.insertCell(4).innerText = email;
+      row.insertCell(5).innerText = baseAmount.toFixed(2);
+      row.insertCell(6).innerText = discType;
+      row.insertCell(7).innerText = discSubType;
+      row.insertCell(8).innerText = inputValue.toFixed(2);
+      row.insertCell(9).innerText = revisedAmount.toFixed(2);
+
+      document.getElementById("discountForm").reset();
+    }
+  </script>
+</body>
+</html>
